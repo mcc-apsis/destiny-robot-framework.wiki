@@ -190,19 +190,6 @@ client = httpx.Client(
         )
 ```
 
-
-## Helper Scripts
-
-### Register and automate a robot with a query
-
-[This script](https://gitlab.pik-potsdam.de/mcc-apsis/living-evidence-maps/cdr-map/living-map-with-the-destiny-repository/-/blob/main/base_robot/scripts/register_robot_and_automation.py?ref_type=heads) registers robot, writes robot ID and secrete into a file and registers a query with the robot. Run it with 
-
-```javascript
-uv run python register_robot_and_automation.py config.json
-```
-
-where `config.json` defines the behavior of the script, see an example [here](https://gitlab.pik-potsdam.de/mcc-apsis/living-evidence-maps/cdr-map/living-map-with-the-destiny-repository/-/blob/main/base_robot/scripts/config_examples/config_regRobot.json?ref_type=heads). **Note:** A robot can only be registered once under a given name. Consequently, the script cannot be executed repeatedly with the same configuration unless the robot is first removed from the repository or its name is changed.
-
 ### Register enhancement queries for a specific robot
 
 [This script](https://gitlab.pik-potsdam.de/mcc-apsis/living-evidence-maps/cdr-map/living-map-with-the-destiny-repository/-/blob/main/base_robot/scripts/create_enhancement_requests.py?ref_type=heads) creates enhancement requests creates enhancement requests for an existing robot. It performs a search for matching references and submits the resulting reference IDs to the DESTINY repository as enhancement requests. Run it with

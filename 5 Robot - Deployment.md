@@ -2,9 +2,9 @@
 
 There are several ways to execute a robot. This section describes the execution methods that have been tested during development.
 
-Regardless of the execution method, the robot must be configured to communicate with a DESTINY repository, either a locally running instance or the production repository. The repository connection is configured via the robot's `.env` file. Instructions for configuring a robot to connect to a local DESTINY repository are provided in [Section 4](https://outline.pik-potsdam.de/doc/outline-of-wiki-how-to-set-up-a-living-open-data-repository-dR1ffb4ixr#h-4-setting-up-a-local-destiny-repository), while the configuration for connecting to the production repository is described in [**Section 3.3.2**](https://outline.pik-potsdam.de/doc/outline-of-wiki-how-to-set-up-a-living-open-data-repository-dR1ffb4ixr#h-332-registering-a-robot-at-the-repo).
+Regardless of the execution method, the robot must be configured to communicate with a DESTINY repository, either a locally running instance or the production repository. The repository connection is configured via the robot's `.env` file. Instructions for configuring a robot to connect to a local DESTINY repository are provided in this [Section](https://github.com/mcc-apsis/destiny-robot-framework/wiki/7-Run-a-local-Destiny-Repo), while the configuration for connecting to the production repository is described in [here](https://github.com/mcc-apsis/destiny-robot-framework/wiki/4-Robot---Registration#registering-a-robot).
 
-In addition, enhancement batches must be available for the robot to process. When working with a local DESTINY repository, enhancement requests can be created as described in [**Section 4.2.3**](https://outline.pik-potsdam.de/doc/outline-of-wiki-how-to-set-up-a-living-open-data-repository-dR1ffb4ixr#h-423-create-and-receive-batches).
+In addition, enhancement batches must be available for the robot to process. When working with a local DESTINY repository, enhancement requests can be created as described [here](https://github.com/mcc-apsis/destiny-robot-framework/wiki/4-Robot---Registration#registering-enhancement-search-requests-via-v1enhancement-requestssearch).
 
 ## Running a Robot locally
 
@@ -73,7 +73,7 @@ The GitLab Runner is configured via a `.gitlab-ci.yml` file located in the root 
 
 A Shell runner creates a fresh checkout of the repository in a dedicated build directory before executing the pipeline. Consequently, the pipeline cannot rely on the Python virtual environment or locally generated files (e.g. trained machine learning models) contained in the original working directory. Instead, these resources have to be recreated or copied into the build directory as part of the pipeline.
 
-The different parts of the [example](https://gitlab.pik-potsdam.de/mcc-apsis/living-evidence-maps/cdr-map/living-map-with-the-destiny-repository/-/blob/main/.gitlab-ci.yml?ref_type=heads) are explained below.
+The different parts of the [example](https://gitlab.pik-potsdam.de/mcc-apsis/living-evidence-maps/cdr-map/living-map-with-the-destiny-repository/-/blob/main/gitlab-workflow/.gitlab-ci.yml.local_workflow?ref_type=heads) are explained below.
 
 ### Pipeline and job configuration
 
@@ -170,7 +170,7 @@ The permission should be granted only to the directory containing the model arte
 
 The `script` section specifies the command that starts the robot. The `rules` section restricts execution of the job to pipelines triggered by a GitLab Pipeline Schedule.
 
-#### 1.5.2.3 Set-up the scheduled pipeline on GitLab
+#### Set-up the scheduled pipeline on GitLab
 
 Once the GitLab Runner and the pipeline configuration have been set up, the robot can be executed automatically using a GitLab Pipeline Schedule.
 

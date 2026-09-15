@@ -37,23 +37,23 @@ Implementing a new robot requires very little robot-specific code:
 * **config.py** defines the robot-specific configuration. It can include additional settings such as model locations, classifier parameters, or custom runtime options.
 * **pyproject.toml** defines the project metadata and robot version, which is reported to the DESTINY repository during execution.
 
-Minimal example implementations are provided in the repository. The [`query_robot`](https://gitlab.pik-potsdam.de/mcc-apsis/living-evidence-maps/cdr-map/living-map-with-the-destiny-repository/-/tree/main/query_robot?ref_type=heads) demonstrates the smallest possible robot implementation, while the [`dummy_classifier_robot`](https://gitlab.pik-potsdam.de/mcc-apsis/living-evidence-maps/cdr-map/living-map-with-the-destiny-repository/-/tree/main/base_robot/dummy_classification_robot?ref_type=heads) shows how a machine learning model can be integrated into the framework.
+Minimal example implementations are provided in the repository. The [`query_robot`](https://github.com/mcc-apsis/destiny-robot-framework/tree/main/examples/query_robot) demonstrates the smallest possible robot implementation, while the [`dummy_classifier_robot`](https://github.com/mcc-apsis/destiny-robot-framework/tree/main/examples/dummy_classification_robot) shows how a machine learning model can be integrated into the framework.
 
-Assuming that a [local DESTINY repository](https://outline.pik-potsdam.de/doc/outline-of-wiki-how-to-set-up-a-living-open-data-repository-dR1ffb4ixr#h-4-setting-up-a-local-destiny-repository) is running, the robot folder contains a [`.env` file ](https://outline.pik-potsdam.de/doc/outline-of-wiki-how-to-set-up-a-living-open-data-repository-dR1ffb4ixr#h-431-first-set-up-of-the-toy-robot) and [enhancement batches ](https://outline.pik-potsdam.de/doc/outline-of-wiki-how-to-set-up-a-living-open-data-repository-dR1ffb4ixr#h-423-create-and-receive-batches)are available, the query robot can be started with
+Assuming that a [local DESTINY repository](https://github.com/mcc-apsis/destiny-robot-framework/wiki/7-Run-a-local-Destiny-Repo) is running, the robot folder contains a [`.env` file ](https://github.com/mcc-apsis/destiny-robot-framework/wiki/7-Run-a-local-Destiny-Repo#first-set-up-of-the-toy-robot) and [enhancement batches ](https://github.com/mcc-apsis/destiny-robot-framework/wiki/7-Run-a-local-Destiny-Repo#create-and-receive-batches)are available, the query robot can be started with
 
 ```javascript
-python -m query_robot.main 
+uv run python -m query_robot 
 ```
 
-The `dummy_classifier_robot` needs a model to be trained, instructions can be found in [`models`](https://gitlab.pik-potsdam.de/mcc-apsis/living-evidence-maps/cdr-map/living-map-with-the-destiny-repository/-/tree/main/base_robot/dummy_classification_robot/models?ref_type=heads). Once this is done the robot is started from the root with
+The `dummy_classifier_robot` needs a model to be trained, instructions can be found in [`models`](https://github.com/mcc-apsis/destiny-robot-framework/tree/main/examples/dummy_classification_robot/models). Once this is done the robot is started from the root with
 
 ```javascript
-python -m base_robot.dummy_classification_robot.main 
+uv run python -m dummy_classification_robot 
 ```
 
 ## ClusterRobot
 
-The [**ClusterRobot**](https://gitlab.pik-potsdam.de/mcc-apsis/living-evidence-maps/cdr-map/living-map-with-the-destiny-repository/-/tree/main/cluster_robot?ref_type=heads) extends the robot framework to support computationally intensive enhancement generation on high-performance computing (HPC) clusters. 
+The [**ClusterRobot**](https://github.com/mcc-apsis/destiny-robot-framework/tree/main/src/cluster_robot) extends the robot framework to support computationally intensive enhancement generation on high-performance computing (HPC) clusters. 
 
 In the **preparation stage**, the robot downloads enhancement batches from the DESTINY repository, prepares the input files required for processing, and submits a Slurm job to the compute cluster. The actual enhancement generation is performed entirely by the cluster job.
 
@@ -90,13 +90,12 @@ To implement a new cluster robot, only a small number of robot-specific files ar
 * **slurm.sh**, together with any additional scripts required to execute the enhancement generation on the compute cluster.
 * **main.py**, providing the command-line entry point.
 
-A tiny implementation of a cluster robot can be found in the [dummy_robot](https://gitlab.pik-potsdam.de/mcc-apsis/living-evidence-maps/cdr-map/living-map-with-the-destiny-repository/-/tree/main/cluster_robot/dummy_robot?ref_type=heads).
+A tiny implementation of a cluster robot can be found in the [dummy_robot](https://github.com/mcc-apsis/destiny-robot-framework/tree/main/examples/dummy_cluster_robot).
 
-Assuming that a [local DESTINY repository](https://outline.pik-potsdam.de/doc/outline-of-wiki-how-to-set-up-a-living-open-data-repository-dR1ffb4ixr#h-4-setting-up-a-local-destiny-repository) is running, the robot folder contains a [`.env` file ](https://outline.pik-potsdam.de/doc/outline-of-wiki-how-to-set-up-a-living-open-data-repository-dR1ffb4ixr#h-431-first-set-up-of-the-toy-robot) and [enhancement batches](https://outline.pik-potsdam.de/doc/outline-of-wiki-how-to-set-up-a-living-open-data-repository-dR1ffb4ixr#h-423-create-and-receive-batches) are available, the two parts of the dummy robot can be started from the root with
+Assuming that a [local DESTINY repository](https://github.com/mcc-apsis/destiny-robot-framework/wiki/7-Run-a-local-Destiny-Repo) is running, the robot folder contains a [`.env` file ](https://github.com/mcc-apsis/destiny-robot-framework/wiki/7-Run-a-local-Destiny-Repo#first-set-up-of-the-toy-robot) and [enhancement batches ](https://github.com/mcc-apsis/destiny-robot-framework/wiki/7-Run-a-local-Destiny-Repo#create-and-receive-batches)are available, the three parts of the dummy robot can be started from the root with
 
 ```javascript
-python -m cluster_robot.dummy_robot.main prepare
-python -m cluster_robot.dummy_robot.main upload 
+uv run python -m cluster_robot.dummy_robot.main prepare
+uv run python -m cluster_robot.dummy_robot.main wait
+uv run python -m cluster_robot.dummy_robot.main upload 
 ```
-
-The `prepare` command downloads enhancement batches and submits the corresponding cluster jobs. Once the jobs have completed, the `upload` command parses the generated output and uploads the resulting enhancements to the DESTINY repository.

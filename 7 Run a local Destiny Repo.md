@@ -6,7 +6,7 @@ The instructions - however a bit complicated - to do so are found in the [README
 
 ## First set-up
 
-This set-up is only done once. After done it once, you can go directly to [4.2](https://outline.pik-potsdam.de/doc/outline-of-wiki-how-to-set-up-a-living-open-data-repository-dR1ffb4ixr#h-42-run-a-local-version-of-the-destiny-repo).
+This set-up is only done once. After done it once, you can go directly to [the next section](https://github.com/mcc-apsis/destiny-robot-framework/wiki/7-Run-a-local-Destiny-Repo#run-a-local-version-of-the-destiny-repo).
 
 First, you need to download and set-up the repo. Pre-requisite is that you can connect to github via command line, i.e. [added your ssh-key into github](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account). Then clone the repo and cd into it:
 
@@ -80,10 +80,10 @@ The previous setup allows you to run a robot locally and communicate with the DE
 
 Enhancement requests assign references to a specific robot and group them into batches. The robot retrieves these batches from the DESTINY repository, processes the references, and uploads the generated enhancements.
 
-The script [`create_enhancement_requests.py`](https://gitlab.pik-potsdam.de/mcc-apsis/living-evidence-maps/cdr-map/living-map-with-the-destiny-repository/-/blob/main/scripts/create_enhancement_requests.py?ref_type=heads) creates enhancement requests for all references currently indexed in Elasticsearch and assigns them to the configured robot. Run it with:
+The script [`create_enhancement_requests.py`](https://github.com/mcc-apsis/destiny-robot-framework/blob/main/scripts/create_enhancement_requests.py) creates enhancement requests for all references currently indexed in Elasticsearch and assigns them to the configured robot. Run it with:
 
 ```javascript
-python3 create_enhancement_requests.py
+uv run python create_enhancement_requests.py config_local.json
 ```
 
 The Docker setup configures MinIO to use the Docker-internal hostname `fs`. When running the robot directly on the host machine (rather than inside Docker), this hostname cannot be resolved.
@@ -248,7 +248,7 @@ To see if the DESTINY-repo is properly set-up you can try if the [toy-robot](htt
 
 ### First set-up of the toy-robot
 
-Again, we need to first set-up the robot, see also [here](https://outline.pik-potsdam.de/doc/outline-of-wiki-how-to-set-up-a-living-open-data-repository-dR1ffb4ixr#h-41-first-set-up).
+Again, we need to first set-up the robot.
 
 ```javascript
 git clone git@github.com:destiny-evidence/toy-robot.git
