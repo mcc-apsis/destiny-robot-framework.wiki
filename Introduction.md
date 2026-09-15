@@ -2,6 +2,6 @@ The [DESTINY repository](https://github.com/destiny-evidence/destiny-repository)
 
 The DESTINY repository supports the automated creation of these enhancements through robots. A robot is a process that retrieves references from the repository, applies a specific enhancement method, and submits the resulting enhancements back to the repository. This allows large numbers of references to be enriched automatically and reproducibly.
 
-This wiki contains lots of information which where gathered together with the help of the team around the DESTINY repository when implementing the two base classes in this reopository and deploying three robots using these base classes.
+This wiki collects information gathered in collaboration with the team behind the DESTINY repository while implementing the two base classes in this repository and deploying three robots based on these classes. It documents the relevant concepts, implementation details, and workflows needed to develop, operate, and deploy DESTINY robots.
 
 
